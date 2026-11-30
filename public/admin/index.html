@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel · Geovana Lainara</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <main class="login" id="telaLogin">
+    <form class="login-card" id="formLogin">
+      <span class="hand">bem-vinda de volta, Geo 🌱</span>
+      <h1>Painel do site</h1>
+      <label>Senha
+        <input type="password" id="senha" autocomplete="current-password" required autofocus />
+      </label>
+      <button class="btn primary" type="submit">Entrar</button>
+      <p class="erro" id="erroLogin"></p>
+    </form>
+  </main>
+
+  <!-- PAINEL -->
+  <div class="app" id="telaApp" hidden>
+    <header class="topo">
+      <div>
+        <span class="hand">painel da</span>
+        <strong class="marca">Geovana Lainara</strong>
+      </div>
+      <div class="topo-acoes">
+        <a class="btn" href="/" target="_blank" rel="noopener">Ver site ↗</a>
+        <button class="btn ghost" id="sair">Sair</button>
+      </div>
+    </header>
+
+    <nav class="menu" id="menu"></nav>
+
+    <main class="conteudo">
+      <div class="secao-topo">
+        <div>
+          <h2 id="secaoTitulo"></h2>
+          <p class="ajuda" id="secaoAjuda"></p>
+        </div>
+        <button class="btn primary" id="btnAdicionar">+ Adicionar</button>
+      </div>
+      <div id="secaoCorpo"></div>
+    </main>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO -->
+  <dialog id="modal">
+    <form method="dialog" id="formItem" novalidate>
+      <h3 id="modalTitulo">Editar</h3>
+      <div id="modalCampos"></div>
+      <div class="modal-acoes">
+        <button class="btn ghost" value="cancelar" type="button" id="btnCancelar">Cancelar</button>
+        <button class="btn primary" type="submit" id="btnSalvarItem">Salvar e publicar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../dados.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

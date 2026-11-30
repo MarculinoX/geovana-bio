@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Geovana Lainara · Psique, cultura e o que nos atravessa</title>
+  <meta name="description" content="Arquivos, indicações de livros, filmes e séries sobre psicologia e filosofia — por Geovana Lainara, estudante de Psicologia." />
+  <meta name="theme-color" content="#2b1d16" />
+  <meta property="og:title" content="Geovana Lainara · Estudante de Psicologia" />
+  <meta property="og:description" content="Psique, cultura e o que nos atravessa. Arquivos, estante de livros e sessão de cinema." />
+  <meta property="og:image" content="assets/foto.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-lamp="on">
+  <!-- luz do abajur que acompanha o cursor/toque -->
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <button class="lamp-switch" id="lampSwitch" aria-label="Acender ou apagar o abajur" title="Abajur">
+    <svg viewBox="0 0 48 64" aria-hidden="true">
+      <path class="shade" d="M12 4h24l8 22H4z" />
+      <rect class="stem" x="22" y="26" width="4" height="26" rx="2" />
+      <ellipse class="base" cx="24" cy="56" rx="14" ry="4" />
+      <line class="chain" x1="34" y1="26" x2="34" y2="38" />
+      <circle class="chain" cx="34" cy="40" r="2" />
+    </svg>
+  </button>
+
+  <header class="hero">
+    <div class="frame reveal">
+      <div class="frame-inner">
+        <img id="foto" alt="Foto de Geovana Lainara" />
+        <span class="monogram" aria-hidden="true">GL</span>
+      </div>
+    </div>
+
+    <p class="handwritten reveal">bem-vinda, bem-vindo — fique à vontade 🌱</p>
+    <h1 class="reveal"><span id="nome">Geovana Lainara</span></h1>
+    <p class="subtitle reveal" id="subtitulo">Estudante de Psicologia</p>
+    <p class="bio reveal" id="bio">Psique, cultura e o que nos atravessa.</p>
+
+    <figure class="quote-card reveal" id="quoteCard">
+      <span class="quote-label">pensamento do dia</span>
+      <!-- todas as frases ficam empilhadas no mesmo lugar: o cartão assume a altura
+           da maior e não muda de tamanho ao trocar de pensamento -->
+      <div class="quote-stack" id="quoteStack"></div>
+      <button class="ghost-btn" id="quoteNext">outro pensamento ↻</button>
+    </figure>
+
+    <div class="hero-actions reveal">
+      <a class="pill" id="instaLink" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        Instagram
+      </a>
+      <a class="pill" id="emailLink" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        E-mail
+      </a>
+      <button class="pill" id="shareBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Compartilhar
+      </button>
+    </div>
+  </header>
+
+  <!-- abas estilo marcador de livro -->
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Seções">
+    <button role="tab" data-tab="arquivos" aria-selected="true"><span class="tab-icon">✎</span>Arquivos</button>
+    <button role="tab" data-tab="estante" aria-selected="false"><span class="tab-icon">❦</span>Estante</button>
+    <button role="tab" data-tab="cinema" aria-selected="false"><span class="tab-icon">◐</span>Cinema</button>
+    <button role="tab" data-tab="respire" aria-selected="false"><span class="tab-icon">○</span>Respire</button>
+  </nav>
+
+  <main>
+    <!-- ARQUIVOS -->
+    <section class="panel" id="arquivos" role="tabpanel" data-active>
+      <div class="panel-head">
+        <h2>Gaveta de arquivos</h2>
+        <p>Fichamentos, resumos e ensaios que escrevo ao longo da graduação. Pegue o que te servir.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchArquivos" placeholder="Procurar na gaveta…" />
+        </label>
+        <div class="chips" id="chipsArquivos"></div>
+      </div>
+      <div class="files" id="listaArquivos"></div>
+      <p class="empty" id="emptyArquivos" hidden>Nada encontrado nessa gaveta… tente outra palavra.</p>
+    </section>
+
+    <!-- ESTANTE -->
+    <section class="panel" id="estante" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>A estante</h2>
+        <p>Toque numa lombada para tirar o livro da prateleira.</p>
+      </div>
+      <div class="bookcase">
+        <div class="shelf" id="shelf"></div>
+        <div class="shelf-board" aria-hidden="true"></div>
+      </div>
+      <article class="book-open" id="bookOpen" aria-live="polite">
+        <p class="book-hint">← escolha um livro</p>
+      </article>
+    </section>
+
+    <!-- CINEMA -->
+    <section class="panel" id="cinema" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>Sessão de cinema</h2>
+        <p>Filmes e séries para assistir com olhos de quem estuda a mente — e o coração.</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chipsFilmes"></div>
+      </div>
+      <div class="tickets" id="listaFilmes"></div>
+    </section>
+
+    <!-- RESPIRE -->
+    <section class="panel" id="respire" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>Um minuto para você</h2>
+        <p>Antes de seguir, que tal uma pausa? Quando o círculo <strong>crescer</strong>, inspire. Quando ficar <strong>parado</strong>, segure. Quando <strong>diminuir</strong>, solte o ar devagar.</p>
+      </div>
+      <div class="breath">
+        <button class="breath-stage" id="breathStage" aria-label="Começar ou parar a respiração guiada">
+          <svg class="breath-progress" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="track" cx="100" cy="100" r="94" />
+            <circle class="bar" id="breathBar" cx="100" cy="100" r="94" pathLength="100" />
+          </svg>
+          <span class="breath-core" id="breathCore"></span>
+          <span class="breath-text">
+            <span class="breath-label" id="breathLabel">toque para começar</span>
+            <span class="breath-secs" id="breathSecs"></span>
+          </span>
+        </button>
+        <p class="breath-count" id="breathCount">4 respirações · cerca de 1 minuto</p>
+        <button class="ghost-btn" id="breathBtn">começar</button>
+      </div>
+    </section>
+
+    <!-- CAIXA DE PERGUNTAS (abaixo de todas as abas) -->
+    <section class="mailbox" id="caixa">
+      <div class="mailbox-card">
+        <div class="mailbox-head">
+          <span class="handwritten">caixinha de perguntas</span>
+          <h2>Tem alguma dúvida ou tema que gostaria de ver por aqui?</h2>
+          <p>Mande uma pergunta, sugestão de livro, filme ou assunto. <strong>É anônimo</strong> (o nome é opcional) e vai direto para a Geovana, que lê todas e pode transformar as perguntas em posts.</p>
+        </div>
+        <form id="mailForm" novalidate>
+          <div class="mail-types" role="radiogroup" aria-label="Tipo de mensagem">
+            <label><input type="radio" name="tipo" value="Pergunta" checked /><span>Pergunta</span></label>
+            <label><input type="radio" name="tipo" value="Sugestão de tema" /><span>Sugestão de tema</span></label>
+            <label><input type="radio" name="tipo" value="Indicação" /><span>Indicação</span></label>
+          </div>
+          <textarea name="texto" id="mailText" rows="4" maxlength="1200" placeholder="Escreva aqui…" required></textarea>
+          <div class="mail-row">
+            <input type="text" name="nome" maxlength="60" placeholder="Seu nome ou @ (opcional)" />
+            <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="send-btn">Enviar ✉</button>
+          </div>
+          <p class="mail-note">Este espaço não é atendimento psicológico e as mensagens não recebem resposta individual. Se você precisa de ajuda agora, ligue <a href="tel:188">188</a> (CVV).</p>
+          <p class="mail-status" id="mailStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="care">
+      <strong>Se você está passando por um momento difícil:</strong>
+      o <a href="https://cvv.org.br" target="_blank" rel="noopener">CVV</a> atende 24h, de graça, pelo telefone <a href="tel:188">188</a> ou pelo chat no site.
+    </div>
+    <p class="disclaimer">Conteúdo de caráter educativo, produzido por uma estudante de Psicologia. Não substitui acompanhamento psicológico profissional.</p>
+    <p class="sign">feito com cuidado · <span id="ano"></span></p>
+    <p class="credit">site criado por <strong>Eduardo Marculino</strong></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="dados.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
