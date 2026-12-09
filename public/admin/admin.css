@@ -111,3 +111,14 @@ dialog h3 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 14px; }
   .item { flex-wrap: wrap; }
   .item .acoes { width: 100%; justify-content: flex-end; }
 }
+
+/* aba Textos */
+.textos-form .grupo { border: 0; border-top: 1px solid var(--line); margin: 0 0 8px; padding: 16px 0 4px; }
+.textos-form .grupo:first-child { border-top: 0; padding-top: 0; }
+.textos-form legend { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; padding: 0 8px 0 0; }
+.textos-form textarea { min-height: 64px; }
+.alterado { font-style: normal; font-size: .72rem; color: var(--terracota); margin-left: 6px; }
+.link-btn { align-self: flex-start; border: 0; background: none; padding: 0; cursor: pointer;
+  color: var(--soft); font-size: .78rem; text-decoration: underline; }
+.salvar-fixo { position: sticky; bottom: 0; padding: 12px 0 4px; background: linear-gradient(transparent, var(--paper) 35%); }
+.ajuda code { background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px; font-size: .85em; }

@@ -93,7 +93,68 @@
       ],
     },
   };
-  const ABAS = [["arquivos"], ["livros"], ["filmes"], ["pensamentos"], ["perfil", "Perfil"], ["mensagens", "Mensagens"]];
+  const ABAS = [["arquivos"], ["livros"], ["filmes"], ["pensamentos"], ["perfil", "Perfil"], ["textos", "Textos"], ["mensagens", "Mensagens"]];
+
+  /* ---------- textos fixos do site (padrões em dados.js → TEXTOS) ---------- */
+  const PADRAO_TEXTOS = typeof TEXTOS === "object" ? TEXTOS : {};
+  const GRUPOS_TEXTOS = [
+    ["Topo da página", [
+      ["boasVindas", "Frase manuscrita acima do nome"],
+      ["pensamentoRotulo", "Etiqueta do cartão de pensamento"],
+      ["pensamentoBotao", "Botão para trocar o pensamento"],
+      ["botaoInstagram", "Botão do Instagram"],
+      ["botaoEmail", "Botão de e-mail"],
+      ["botaoCompartilhar", "Botão de compartilhar"],
+    ]],
+    ["Nomes das abas", [
+      ["abaArquivos", "Aba 1 (arquivos)"],
+      ["abaEstante", "Aba 2 (estante)"],
+      ["abaCinema", "Aba 3 (cinema)"],
+      ["abaRespire", "Aba 4 (respiração)"],
+    ]],
+    ["Aba Arquivos", [
+      ["arquivosTitulo", "Título"],
+      ["arquivosDescricao", "Descrição", true],
+      ["arquivosBusca", "Texto dentro da caixa de busca"],
+      ["arquivosVazio", "Aviso quando a busca não encontra nada"],
+      ["arquivosAbrir", "Etiqueta de arquivo disponível"],
+      ["arquivosEmBreve", "Etiqueta de arquivo sem link"],
+    ]],
+    ["Aba Estante", [
+      ["estanteTitulo", "Título"],
+      ["estanteDescricao", "Descrição", true],
+      ["estanteDica", "Dica antes de escolher um livro"],
+      ["estanteLink", "Texto do link do livro"],
+      ["estanteAssinatura", "Assinatura no fim da indicação"],
+    ]],
+    ["Aba Cinema", [
+      ["cinemaTitulo", "Título"],
+      ["cinemaDescricao", "Descrição", true],
+    ]],
+    ["Aba Respire", [
+      ["respireTitulo", "Título"],
+      ["respireDescricao", "Descrição", true],
+    ]],
+    ["Caixinha de perguntas", [
+      ["caixaEtiqueta", "Etiqueta manuscrita"],
+      ["caixaTitulo", "Título", true],
+      ["caixaDescricao", "Descrição", true],
+      ["caixaTipo1", "Opção 1"],
+      ["caixaTipo2", "Opção 2"],
+      ["caixaTipo3", "Opção 3"],
+      ["caixaPlaceholder", "Texto dentro da caixa de mensagem"],
+      ["caixaNome", "Texto dentro do campo de nome"],
+      ["caixaBotao", "Botão de enviar"],
+      ["caixaSucesso", "Mensagem depois de enviar"],
+      ["caixaAviso", "Aviso abaixo do formulário", true],
+    ]],
+    ["Rodapé", [
+      ["rodapeAjuda", "Quadro de ajuda (CVV)", true],
+      ["rodapeAviso", "Aviso educativo", true],
+      ["rodapeAssinatura", "Assinatura (antes do ano)"],
+    ]],
+  ];
+  const valorTexto = k => (C.textos && C.textos[k]) || PADRAO_TEXTOS[k] || "";
   let atual = "arquivos";
   let mensagens = [];
 
@@ -137,6 +198,42 @@
         const antes = C.perfil;
         C.perfil = { ...antes, ...lerCampos(e.target, ["foto", "nome", "subtitulo", "bio", "instagram", "email"]) };
         await salvarComAviso(e.submitter, () => { C.perfil = antes; });
+      });
+      return;
+    }
+
+    if (atual === "textos") {
+      $("#secaoTitulo").textContent = "Textos do site";
+      $("#secaoAjuda").innerHTML = "Títulos, descrições, botões e rodapé. Para <strong>negrito</strong>, escreva <code>**assim**</code>. Para um link, escreva <code>[texto](https://endereco)</code>. Campo vazio volta ao texto original.";
+      add.hidden = true;
+      corpo.innerHTML = `<form class="perfil-form textos-form" id="formTextos">
+        ${GRUPOS_TEXTOS.map(([titulo, campos]) => `<fieldset class="grupo"><legend>${esc(titulo)}</legend>
+          ${campos.map(([k, rot, longo]) => {
+            const v = esc(valorTexto(k));
+            const mudou = C.textos && C.textos[k] && C.textos[k] !== PADRAO_TEXTOS[k];
+            return `<label class="campo"><span>${esc(rot)}${mudou ? ' <em class="alterado">alterado</em>' : ""}</span>
+              ${longo ? `<textarea name="${k}" rows="3">${v}</textarea>` : `<input type="text" name="${k}" value="${v}" />`}
+              ${mudou ? `<button type="button" class="link-btn" data-original="${k}">voltar ao original</button>` : ""}
+            </label>`;
+          }).join("")}
+        </fieldset>`).join("")}
+        <div class="salvar-fixo"><button class="btn primary" type="submit">Salvar e publicar</button></div>
+      </form>`;
+      const form = $("#formTextos");
+      form.addEventListener("click", e => {
+        const b = e.target.closest("[data-original]");
+        if (!b) return;
+        form.elements[b.dataset.original].value = PADRAO_TEXTOS[b.dataset.original] || "";
+        toast("Texto original restaurado. Clique em salvar para publicar.");
+      });
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const antes = C.textos;
+        const novos = {};
+        for (const [k, v] of Object.entries(lerCampos(form, GRUPOS_TEXTOS.flatMap(([, cs]) => cs.map(c => c[0])))))
+          if (v && v !== PADRAO_TEXTOS[k]) novos[k] = v; // guarda só o que mudou
+        C.textos = novos;
+        await salvarComAviso(e.submitter, () => { C.textos = antes; });
       });
       return;
     }
@@ -373,6 +470,7 @@
     const d = r.ok ? await r.json() : null;
     C = d && d.perfil ? d : JSON.parse(JSON.stringify(PADRAO));
     for (const k of ["pensamentos", "arquivos", "livros", "filmes"]) if (!Array.isArray(C[k])) C[k] = [];
+    if (!C.textos || typeof C.textos !== "object") C.textos = {};
     $("#telaLogin").hidden = true;
     $("#telaApp").hidden = false;
     desenhaMenu();

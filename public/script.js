@@ -19,6 +19,34 @@
   } catch { /* aberto localmente, sem servidor: segue com dados.js */ }
   const lista = k => Array.isArray(C[k]) ? C[k] : [];
 
+  /* ---------- textos fixos (editáveis no painel, aba "Textos") ---------- */
+  const PADRAO_TEXTOS = typeof TEXTOS === "object" ? TEXTOS : {};
+  const T = k => {
+    const v = C.textos && typeof C.textos[k] === "string" ? C.textos[k].trim() : "";
+    return v || PADRAO_TEXTOS[k] || "";
+  };
+  // formatação simples: **negrito** e [texto](link)
+  const formata = t => esc(t)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) => {
+      if (!/^(https?:|tel:|mailto:)/i.test(url)) return txt;
+      const fora = /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : "";
+      return `<a href="${url}"${fora}>${txt}</a>`;
+    })
+    .replace(/\n/g, "<br>");
+  document.querySelectorAll("[data-texto]").forEach(el => {
+    const v = T(el.dataset.texto);
+    if (v) el.innerHTML = formata(v);
+  });
+  document.querySelectorAll("[data-texto-ph]").forEach(el => {
+    const v = T(el.dataset.textoPh);
+    if (v) el.placeholder = v;
+  });
+  document.querySelectorAll("[data-texto-valor]").forEach(el => {
+    const v = T(el.dataset.textoValor);
+    if (v) el.value = v;
+  });
+
   /* ---------- perfil ---------- */
   const P = C.perfil || {};
   $("#nome").textContent = P.nome || "";
@@ -143,7 +171,7 @@
         <h3>${esc(a.titulo)}</h3>
         ${a.autor ? `<p class="autor">${esc(a.autor)}</p>` : ""}
         <p class="desc">${esc(a.descricao)}</p>
-        <span class="acao">${soon ? "em breve" : "abrir ↗"}</span>
+        <span class="acao">${esc(soon ? T("arquivosEmBreve") : T("arquivosAbrir"))}</span>
       </${tag}>`;
     }).join("");
     reanima($("#listaArquivos"));
@@ -176,8 +204,8 @@
       <h3>${esc(l.titulo)}</h3>
       <p class="autor">${esc(l.autor)}</p>
       <p class="nota">${esc(l.nota)}</p>
-      ${l.link ? `<p><a class="book-link" href="${esc(l.link)}" target="_blank" rel="noopener">onde encontrar ↗</a></p>` : ""}
-      <p class="assinatura">— indicação da Geo</p>`;
+      ${l.link ? `<p><a class="book-link" href="${esc(l.link)}" target="_blank" rel="noopener">${esc(T("estanteLink"))}</a></p>` : ""}
+      <p class="assinatura">${esc(T("estanteAssinatura"))}</p>`;
     bookOpen.classList.remove("flip"); void bookOpen.offsetWidth; bookOpen.classList.add("flip");
   });
 
@@ -268,7 +296,7 @@
       });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erro || "falha");
       form.reset();
-      status.textContent = "recebido! obrigada por compartilhar 🌱";
+      status.textContent = T("caixaSucesso");
     } catch (err) {
       status.textContent = "não consegui enviar agora. Tente de novo em instantes.";
       status.classList.add("erro");

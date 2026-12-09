@@ -55,11 +55,19 @@ const limparConteudo = c => {
     return o;
   });
   const p = c?.perfil || {};
+  // textos fixos do site: só chaves simples, só texto
+  const textos = {};
+  if (c?.textos && typeof c.textos === "object" && !Array.isArray(c.textos)) {
+    for (const [k, v] of Object.entries(c.textos).slice(0, 100)) {
+      if (/^[A-Za-z0-9]{1,40}$/.test(k) && typeof v === "string" && v.trim()) textos[k] = texto(v, 1000);
+    }
+  }
   return {
     perfil: {
       nome: texto(p.nome, 80), subtitulo: texto(p.subtitulo, 120), bio: texto(p.bio, 400),
       instagram: texto(p.instagram, 300), email: texto(p.email, 200), foto: texto(p.foto, 300),
     },
+    textos,
     pensamentos: lista(c?.pensamentos, { texto: 600, autor: 120 }),
     arquivos: lista(c?.arquivos, { titulo: 200, autor: 120, tipo: 60, tema: 60, descricao: 800, link: 500 }),
     livros: lista(c?.livros, { titulo: 200, autor: 120, cor: 30, tema: 60, nota: 1500, link: 500 }),

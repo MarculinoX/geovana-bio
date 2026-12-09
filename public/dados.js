@@ -70,3 +70,56 @@ const FILMES = [
   { titulo: "BoJack Horseman", ano: 2014, formato: "Série", lente: "Depressão e culpa", nota: "Por trás das piadas, uma das representações mais honestas de depressão já feitas." },
   { titulo: "Ela (Her)", ano: 2013, formato: "Filme", lente: "Solidão", nota: "Sobre solidão, intimidade e o que buscamos no outro em tempos de tela." },
 ];
+
+/* ---------- TEXTOS DO SITE ----------
+   Textos fixos das seções (títulos, descrições, botões, rodapé).
+   Todos podem ser alterados pelo painel, na aba "Textos".
+   Formatação aceita: **negrito** e [texto do link](https://endereco)   */
+const TEXTOS = {
+  boasVindas: "bem-vinda, bem-vindo — fique à vontade 🌱",
+  pensamentoRotulo: "pensamento do dia",
+  pensamentoBotao: "outro pensamento ↻",
+  botaoInstagram: "Instagram",
+  botaoEmail: "E-mail",
+  botaoCompartilhar: "Compartilhar",
+
+  abaArquivos: "Arquivos",
+  abaEstante: "Estante",
+  abaCinema: "Cinema",
+  abaRespire: "Respire",
+
+  arquivosTitulo: "Gaveta de arquivos",
+  arquivosDescricao: "Fichamentos, resumos e ensaios que escrevo ao longo da graduação. Pegue o que te servir.",
+  arquivosBusca: "Procurar na gaveta…",
+  arquivosVazio: "Nada encontrado nessa gaveta… tente outra palavra.",
+  arquivosAbrir: "abrir ↗",
+  arquivosEmBreve: "em breve",
+
+  estanteTitulo: "A estante",
+  estanteDescricao: "Toque numa lombada para tirar o livro da prateleira.",
+  estanteDica: "← escolha um livro",
+  estanteLink: "onde encontrar ↗",
+  estanteAssinatura: "— indicação da Geo",
+
+  cinemaTitulo: "Sessão de cinema",
+  cinemaDescricao: "Filmes e séries para assistir com olhos de quem estuda a mente — e o coração.",
+
+  respireTitulo: "Um minuto para você",
+  respireDescricao: "Antes de seguir, que tal uma pausa? Quando o círculo **crescer**, inspire. Quando ficar **parado**, segure. Quando **diminuir**, solte o ar devagar.",
+
+  caixaEtiqueta: "caixinha de perguntas",
+  caixaTitulo: "Tem alguma dúvida ou tema que gostaria de ver por aqui?",
+  caixaDescricao: "Mande uma pergunta, sugestão de livro, filme ou assunto. **É anônimo** (o nome é opcional) e vai direto para a Geovana, que lê todas e pode transformar as perguntas em posts.",
+  caixaTipo1: "Pergunta",
+  caixaTipo2: "Sugestão de tema",
+  caixaTipo3: "Indicação",
+  caixaPlaceholder: "Escreva aqui…",
+  caixaNome: "Seu nome ou @ (opcional)",
+  caixaBotao: "Enviar ✉",
+  caixaSucesso: "recebido! obrigada por compartilhar 🌱",
+  caixaAviso: "Este espaço não é atendimento psicológico e as mensagens não recebem resposta individual. Se você precisa de ajuda agora, ligue [188](tel:188) (CVV).",
+
+  rodapeAjuda: "**Se você está passando por um momento difícil:** o [CVV](https://cvv.org.br) atende 24h, de graça, pelo telefone [188](tel:188) ou pelo chat no site.",
+  rodapeAviso: "Conteúdo de caráter educativo, produzido por uma estudante de Psicologia. Não substitui acompanhamento psicológico profissional.",
+  rodapeAssinatura: "feito com cuidado",
+};

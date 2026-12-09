@@ -46,6 +46,7 @@ Só é preciso configurar uma vez; depois disso, a Geovana edita tudo pelo paine
 | **Cinema** | filmes e séries: formato, ano, lente psicológica, indicação, onde assistir |
 | **Pensamentos** | frases do "pensamento do dia" |
 | **Perfil** | trocar a foto, nome, subtítulo, frase, Instagram e e-mail |
+| **Textos** | títulos e descrições das abas, botões, caixinha de perguntas e rodapé (`**negrito**` e `[link](https://…)`) |
 | **Mensagens** | ler e apagar as perguntas anônimas da caixinha |
 
 Cada alteração é publicada na hora; não precisa refazer o deploy.
